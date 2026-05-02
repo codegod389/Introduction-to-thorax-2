@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to Thorax 2: Thoracic Anatomy & Spaces Quiz</title>
+    <style>
+        :root {
+            --primary: #2c5282;
+            --secondary: #3182ce;
+            --accent: #63b3ed;
+            --light: #ebf8ff;
+            --dark: #1a365d;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --thorax-color: #9f7aea;
+            --aperture-color: #4299e1;
+            --rib-color: #48bb78;
+            --pressure-color: #ed8936;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(44, 82, 130, 0.85), rgba(44, 82, 130, 0.9)), 
+                        url('https://i.ibb.co/HjLfn7p/t9duylpwvxf61.jpg') center/cover fixed;
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary), var(--thorax-color));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .thorax-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--thorax-color), var(--pressure-color));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .quiz-info {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .info-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .quiz-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .questions-section {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section.visible {
+            display: block;
+        }
+        
+        .question {
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 5px;
+        }
+        
+        .question-number::before {
+            content: "Q";
+            background: linear-gradient(135deg, var(--primary), var(--thorax-color));
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .question-text {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            background: linear-gradient(to right, var(--light), #f7fafc);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .content-note {
+            background: linear-gradient(to right, #f7fafc, #e2e8f0);
+            border-left: 5px solid var(--thorax-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .aperture-note {
+            background: linear-gradient(to right, #ebf8ff, #bee3f8);
+            border-left: 5px solid var(--aperture-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .rib-note {
+            background: linear-gradient(to right, #f0fff4, #c6f6d5);
+            border-left: 5px solid var(--rib-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .pressure-note {
+            background: linear-gradient(to right, #fff5f5, #fed7d7);
+            border-left: 5px solid var(--pressure-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .intercostal-note {
+            background: linear-gradient(to right, #fffaf0, #feebc8);
+            border-left: 5px solid var(--warning);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-style: italic;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 18px 25px;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.08rem;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: attr(data-letter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark);
+            border-right: 2px solid #cbd5e0;
+        }
+        
+        .option-content {
+            margin-left: 45px;
+        }
+        
+        .option:hover {
+            background-color: #f7fafc;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option.selected {
+            background-color: #e6fffa;
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.15);
+        }
+        
+        .option.correct {
+            background-color: #f0fff4;
+            border-color: var(--success);
+            box-shadow: 0 4px 12px rgba(56, 161, 105, 0.15);
+        }
+        
+        .option.incorrect {
+            background-color: #fff5f5;
+            border-color: var(--danger);
+            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.15);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+        
+        button {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.15rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        button:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--thorax-color), var(--primary));
+            color: white;
+            flex: 2;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #ffffff, #f7fafc);
+            color: var(--dark);
+            flex: 1;
+            border: 2px solid #cbd5e0;
+        }
+        
+        .reset-btn:hover {
+            background: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .results-section {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .score-display {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--thorax-color));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .score-display::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-20px, -20px) rotate(360deg); }
+        }
+        
+        .score-value {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            gap: 25px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            flex: 1;
+            transition: transform 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .passed .stat-value {
+            color: var(--success);
+            background: linear-gradient(135deg, var(--success), #48bb78);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .failed .stat-value {
+            color: var(--danger);
+            background: linear-gradient(135deg, var(--danger), #fc8181);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .attempted .stat-value {
+            color: var(--secondary);
+            background: linear-gradient(135deg, var(--secondary), #4299e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .answer-bank {
+            margin-top: 50px;
+        }
+        
+        .answer-item {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+        }
+        
+        .answer-item:hover {
+            transform: translateY(-2px);
+        }
+        
+        .answer-correct {
+            color: var(--success);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #f0fff4;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .answer-incorrect {
+            color: var(--danger);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #fff5f5;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .support-section {
+            text-align: center;
+            margin-top: 50px;
+            padding: 35px;
+            background: linear-gradient(135deg, var(--primary), var(--thorax-color));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .support-link {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .support-link:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .share-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn-small {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            min-width: 180px;
+            justify-content: center;
+        }
+        
+        .share-twitter {
+            background: linear-gradient(135deg, #1DA1F2, #0d8bd9);
+            color: white;
+        }
+        
+        .share-facebook {
+            background: linear-gradient(135deg, #4267B2, #365899);
+            color: white;
+        }
+        
+        .share-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+        
+        .share-copy {
+            background: linear-gradient(135deg, var(--thorax-color), var(--primary));
+            color: white;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--thorax-color), var(--primary));
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @media (max-width: 1200px) {
+            .quiz-container {
+                flex-direction: column;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .share-btn-small {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .score-value {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .score-value {
+                font-size: 2.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .option {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="thorax-icon">🫁</div>
+            <h1>Introduction to Thorax 2: Comprehensive Thoracic Anatomy Quiz</h1>
+            <p class="subtitle">50 Challenging Questions on Thoracic Contents, Apertures, Membranes, Pressure, Intercostal Spaces & First Rib Features</p>
+            <div class="difficulty-badge">ADVANCED THORACIC ANATOMY & PHYSIOLOGY</div>
+        </header>
+        
+        <div class="quiz-info">
+            <div class="info-item">
+                <div class="info-value">50</div>
+                <div class="info-label">Questions</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Thorax</div>
+                <div class="info-label">Contents</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Apertures</div>
+                <div class="info-label">Superior & Inferior</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">First Rib</div>
+                <div class="info-label">Features & Ligaments</div>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress-bar" style="width: 0%"></div>
+        </div>
+        
+        <div class="quiz-container">
+            <div class="questions-section" id="questions-section">
+                <!-- Questions will be dynamically inserted here -->
+            </div>
+            
+            <div class="answer-section" id="answer-section">
+                <h2>Comprehensive Answer Bank</h2>
+                <p>Detailed explanations based on Gray's Anatomy & Moore's Clinically Oriented Anatomy</p>
+                <div id="answer-bank">
+                    <!-- Answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="reset-btn" id="reset-btn">Reset Quiz</button>
+            <button class="submit-btn" id="submit-btn">Submit Answers</button>
+        </div>
+        
+        <div class="results-section" id="results-section">
+            <div class="score-display">
+                <h2>Your Thoracic Anatomy Knowledge Score</h2>
+                <div class="score-value" id="score-value">0/50</div>
+                <p>Thoracic Contents, Apertures, Membranes, Intercostal Spaces & First Rib Anatomy</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box attempted">
+                    <div class="stat-value" id="attempted-value">0</div>
+                    <div class="stat-label">Questions Attempted</div>
+                </div>
+                <div class="stat-box passed">
+                    <div class="stat-value" id="passed-value">0</div>
+                    <div class="stat-label">Questions Passed</div>
+                </div>
+                <div class="stat-box failed">
+                    <div class="stat-value" id="failed-value">0</div>
+                    <div class="stat-label">Questions Failed</div>
+                </div>
+            </div>
+            
+            <div class="share-section">
+                <h3>Share Your Thoracic Anatomy Results</h3>
+                <div class="share-buttons">
+                    <button class="share-btn-small share-twitter" id="share-twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                        </svg>
+                        Twitter
+                    </button>
+                    <button class="share-btn-small share-facebook" id="share-facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                        </svg>
+                        Facebook
+                    </button>
+                    <button class="share-btn-small share-whatsapp" id="share-whatsapp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.017 2.047c-2.724 0-5.443 1.042-7.513 3.112-4.163 4.163-4.163 10.92 0 15.083 2.07 2.07 4.789 3.112 7.513 3.112s5.443-1.042 7.513-3.112c4.163-4.163 4.163-10.92 0-15.083-2.07-2.07-4.789-3.112-7.513-3.112zm-3.017 15.953l-1.516-1.516 3.035-3.035-3.035-3.035 1.516-1.516 3.035 3.035 3.035-3.035 1.516 1.516-3.035 3.035 3.035 3.035-1.516 1.516-3.035-3.035-3.035 3.035z"/>
+                        </svg>
+                        WhatsApp
+                    </button>
+                    <button class="share-btn-small share-copy" id="share-copy">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 1h-12c-1.1 0-2 .9-2 2v14h2v-14h12v-2zm3 4h-11c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2v-14c0-1.1-.9-2-2-2zm0 16h-11v-14h11v14z"/>
+                        </svg>
+                        Copy Results
+                    </button>
+                </div>
+            </div>
+            
+            <div class="answer-bank">
+                <h3>Detailed Explanations Based on Gray's Anatomy & Clinical Correlations</h3>
+                <div id="detailed-answers">
+                    <!-- Detailed answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="support-section">
+            <h3>Follow Code God for More Medical Quizzes</h3>
+            <a href="https://www.tiktok.com/@code.god3?_r=1&_d=ZS-91SF7FxgGKu" target="_blank" class="support-link">Follow on TikTok</a>
+        </div>
+    </div>
+
+    <script>
+        // 50 Comprehensive questions on Thorax Introduction 2
+        const quizData = [
+            // Questions 1-10: Answer A
+            {
+                question: "The superior thoracic aperture is bounded anteriorly by:",
+                options: [
+                    "Superior border of manubrium",
+                    "First thoracic vertebra",
+                    "First rib",
+                    "Clavicle"
+                ],
+                correct: 0,
+                explanation: "Superior thoracic aperture: anterior = superior border of manubrium, posterior = T1 vertebra, lateral = first ribs and costal cartilages."
+            },
+            {
+                question: "The structure that covers the superior thoracic aperture and fuses with surrounding fascia is:",
+                options: [
+                    "Suprapleural membrane (Sibson's fascia)",
+                    "Endothoracic fascia",
+                    "Clavipectoral fascia",
+                    "Prevertebral fascia"
+                ],
+                correct: 0,
+                explanation: "Sibson's fascia (suprapleural membrane) covers superior thoracic aperture, attaches to T1 and first rib, protects lung apex (cupula)."
+            },
+            {
+                question: "The inferior thoracic aperture is closed by:",
+                options: [
+                    "Diaphragm",
+                    "Pleural membranes",
+                    "Costophrenic recesses",
+                    "Transversus thoracis muscle"
+                ],
+                correct: 0,
+                explanation: "Inferior thoracic aperture is closed by diaphragm, which separates thoracic and abdominal cavities; structures pass through aortic/hiatuses."
+            },
+            {
+                question: "Which structure passes through the superior thoracic aperture?",
+                options: [
+                    "Trachea",
+                    "Aorta",
+                    "Thoracic duct",
+                    "Esophagus"
+                ],
+                correct: 0,
+                explanation: "Trachea, esophagus, major vessels (brachiocephalic veins/arteries), vagus, phrenic nerves, thoracic duct pass through superior aperture."
+            },
+            {
+                question: "Normal intrapleural pressure at rest is:",
+                options: [
+                    "Negative (approximately -4 to -8 cm H2O)",
+                    "Positive (approximately +5 cm H2O)",
+                    "Equal to atmospheric",
+                    "Zero relative to atmosphere"
+                ],
+                correct: 0,
+                explanation: "Intrapleural pressure negative at rest (-4 to -8 cmH2O) due to lung elastic recoil; becomes more negative during inspiration."
+            },
+            {
+                question: "Transmural pressure across lung equals:",
+                options: [
+                    "Alveolar pressure minus pleural pressure",
+                    "Atmospheric pressure minus pleural pressure",
+                    "Venous pressure minus arterial pressure",
+                    "Pleural pressure minus atmospheric pressure"
+                ],
+                correct: 0,
+                explanation: "Transmural pressure (alveolar - pleural) maintains lung inflation; positive during inspiration (alveolar pressure > pleural)."
+            },
+            {
+                question: "The intercostal space contains all EXCEPT:",
+                options: [
+                    "Thoracic duct",
+                    "Intercostal vein",
+                    "Intercostal artery",
+                    "Intercostal nerve"
+                ],
+                correct: 0,
+                explanation: "VAN (vein, artery, nerve) in intercostal space from superior to inferior; thoracic duct runs in posterior mediastinum, not intercostal spaces."
+            },
+            {
+                question: "The neurovascular bundle in intercostal space lies between:",
+                options: [
+                    "Internal intercostal and innermost intercostal muscles",
+                    "External and internal intercostal muscles",
+                    "Pleura and internal intercostal muscle",
+                    "Skin and external intercostal muscle"
+                ],
+                correct: 0,
+                explanation: "VAN runs in groove of inferior rib between internal intercostal and innermost intercostal muscles (or transversus thoracis)."
+            },
+            {
+                question: "Collateral branches of intercostal nerves run along:",
+                options: [
+                    "Superior border of lower rib",
+                    "Inferior border of upper rib",
+                    "Midline of intercostal space",
+                    "Deep to pleura only"
+                ],
+                correct: 0,
+                explanation: "Collateral intercostal branches run along superior border of rib below the main bundle, supplying intercostal muscles."
+            },
+            {
+                question: "The first rib has how many tubercles?",
+                options: [
+                    "Two tubercles (scalene tubercle and costal tubercle)",
+                    "One tubercle only",
+                    "Three tubercles",
+                    "No tubercles on first rib"
+                ],
+                correct: 0,
+                explanation: "First rib has scalene tubercle (anterior scalene insertion) and costal tubercle (attachment to transverse process of T1)."
+            },
+
+            // Questions 11-15: Answer B
+            {
+                question: "The scalene tubercle on first rib is located:",
+                options: [
+                    "On anterior surface for anterior scalene attachment",
+                    "On superior surface for scalenus anterior insertion",
+                    "On lateral border for middle scalene",
+                    "On inferior surface for subclavius muscle"
+                ],
+                correct: 1,
+                explanation: "Scalene tubercle on superior surface of first rib gives attachment to scalenus anterior; subclavian artery passes posterior to tubercle."
+            },
+            {
+                question: "The groove on first rib for subclavian vein lies:",
+                options: [
+                    "Anterior to scalene tubercle",
+                    "Posterior to scalene tubercle",
+                    "Medial to tubercle",
+                    "Lateral to tubercle"
+                ],
+                correct: 1,
+                explanation: "Subclavian vein groove is anterior to scalene tubercle; subclavian artery groove is posterior to tubercle; important for thoracic outlet syndrome."
+            },
+            {
+                question: "The costoclavicular ligament attaches from first rib to:",
+                options: [
+                    "Clavicle (costal tuberosity)",
+                    "Sternum",
+                    "Scapula",
+                    "Second rib"
+                ],
+                correct: 1,
+                explanation: "Costoclavicular ligament (rhomboid ligament) attaches first rib to clavicle, limiting clavicular elevation and stabilizing sternoclavicular joint."
+            },
+            {
+                question: "The intercostal nerves are derived from:",
+                options: [
+                    "Thoracic spinal nerves (T1-T11)",
+                    "Brachial plexus",
+                    "Lumbar plexus",
+                    "Cervical plexus"
+                ],
+                correct: 1,
+                explanation: "Intercostal nerves T1-T11 run in intercostal spaces; T12 is subcostal nerve; T1 especially contributes to brachial plexus."
+            },
+            {
+                question: "The endothoracic fascia lies between:",
+                options: [
+                    "Ribs and intercostal muscles",
+                    "Parietal pleura and thoracic wall",
+                    "Visceral and parietal pleura",
+                    "Pericardium and heart"
+                ],
+                correct: 1,
+                explanation: "Endothoracic fascia is loose connective tissue between parietal pleura and thoracic wall; contains intercostal vessels and nerves medially."
+
+            },
+
+            // Questions 16-23: Answer A
+            {
+                question: "During inspiration, intrapleural pressure becomes:",
+                options: [
+                    "More negative (e.g., -8 to -10 cm H2O)",
+                    "Less negative (e.g., -2 cm H2O)",
+                    "Positive (e.g., +4 cm H2O)",
+                    "Unchanged from resting"
+                ],
+                correct: 0,
+                explanation: "Inspiration: diaphragm descends, thoracic volume increases → intrapleural pressure more negative (-8 to -10 cmH2O), drawing air into lungs."
+            },
+            {
+                question: "Pneumothorax results in:",
+                options: [
+                    "Loss of negative intrapleural pressure",
+                    "Increase in intrapleural pressure positive",
+                    "Both loss of negative and positive pressure",
+                    "No change in pressure"
+                ],
+                correct: 0,
+                explanation: "Pneumothorax: air in pleural space eliminates negative pressure → lung collapses; tension pneumothorax life-threatening."
+            },
+            {
+                question: "The anterior intercostal arteries are branches of:",
+                options: [
+                    "Internal thoracic artery",
+                    "Thoracoacromial artery",
+                    "Lateral thoracic artery",
+                    "Superior thoracic artery"
+                ],
+                correct: 0,
+                explanation: "Anterior intercostals arise from internal thoracic artery (1st-6th spaces) and musculophrenic artery (7th-9th spaces)."
+            },
+            {
+                question: "The posterior intercostal arteries (1st and 2nd) arise from:",
+                options: [
+                    "Costocervical trunk",
+                    "Thoracic aorta",
+                    "Subclavian artery",
+                    "Internal thoracic artery"
+                ],
+                correct: 0,
+                explanation: "1st and 2nd posterior intercostals from costocervical trunk (supreme intercostal); 3rd-11th from thoracic aorta."
+            },
+            {
+                question: "The intercostal nerve runs in which fascial plane?",
+                options: [
+                    "Between internal and innermost intercostal muscles",
+                    "Superficial to external intercostal",
+                    "Deep to transverse thoracis",
+                    "Subcutaneous layer"
+                ],
+                correct: 0,
+                explanation: "Intercostal nerve lies between internal intercostal and innermost intercostal muscles, giving off lateral and anterior cutaneous branches."
+            },
+            {
+                question: "The suprapleural membrane (Sibson's fascia) attaches to:",
+                options: [
+                    "T1 vertebra and first rib",
+                    "Clavicle and scapula",
+                    "Sternum and second rib",
+                    "Trachea and esophagus"
+                ],
+                correct: 0,
+                explanation: "Sibson's fascia extends from transverse process of T1 to inner border of first rib; protects lung apex and resists intrathoracic pressure changes."
+            },
+            {
+                question: "The structures passing through superior thoracic aperture include all EXCEPT:",
+                options: [
+                    "Azygos vein",
+                    "Trachea",
+                    "Esophagus",
+                    "Phrenic nerves"
+                ],
+                correct: 0,
+                explanation: "Azygos vein enters thorax via aortic hiatus (T12), not superior aperture; superior aperture transmits trachea, esophagus, major vessels, nerves."
+            },
+            {
+                question: "The inferior thoracic aperture is bounded by all EXCEPT:",
+                options: [
+                    "Clavicles",
+                    "Xiphoid process",
+                    "Costal margin",
+                    "12th ribs"
+                ],
+                correct: 0,
+                explanation: "Inferior aperture: xiphoid, costal margin (ribs 7-10), 12th ribs, T12 vertebra; clavicles are part of superior aperture."
+
+            },
+
+            // Questions 24-50: Answer C
+            {
+                question: "The internal thoracic artery supplies which intercostal spaces anteriorly?",
+                options: [
+                    "First 6 spaces",
+                    "First 5 spaces",
+                    "First 6 spaces (direct branches)",
+                    "All 11 spaces"
+                ],
+                correct: 2,
+                explanation: "Internal thoracic artery gives anterior intercostal branches to spaces 1-6; musculophrenic artery supplies spaces 7-9."
+            },
+            {
+                question: "The highest intercostal vein on right side drains into:",
+                options: [
+                    "Azygos vein",
+                    "Superior vena cava",
+                    "Right brachiocephalic vein",
+                    "Internal thoracic vein"
+                ],
+                correct: 2,
+                explanation: "Right superior intercostal vein drains into azygos vein; highest intercostal vein (first space) drains into brachiocephalic vein."
+            },
+            {
+                question: "The subcostal nerve (T12) runs:",
+                options: [
+                    "Below 12th rib",
+                    "Above 12th rib",
+                    "Subcostal groove of 12th rib",
+                    "Anterior abdominal wall only"
+                ],
+                correct: 2,
+                correct: 0,
+                explanation: "Subcostal nerve runs below 12th rib, supplying abdominal wall muscles and skin; contributes to lumbar plexus."
+            },
+            {
+                question: "The scalenus anterior muscle attaches to first rib:",
+                options: [
+                    "At scalene tubercle",
+                    "Posterior to subclavian groove",
+                    "Anterior to subclavian vein",
+                    "Lateral border only"
+                ],
+                correct: 0,
+                explanation: "Scalenus anterior inserts on scalene tubercle; subclavian vein passes anterior to muscle, artery posterior."
+            },
+            {
+                question: "Thoracic outlet syndrome can be caused by:",
+                options: [
+                    "Cervical rib",
+                    "Scalenus anterior hypertrophy",
+                    "Callus from clavicle fracture",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Thoracic outlet syndrome: compression of brachial plexus/subclavian vessels by cervical rib, scalene anomalies, or clavicle pathology."
+            },
+            {
+                question: "The first rib articulates with:",
+                options: [
+                    "T1 vertebra only",
+                    "T2 vertebra and manubrium",
+                    "T1 vertebra and manubrium",
+                    "Clavicle and scapula"
+                ],
+                correct: 2,
+                explanation: "First rib: head articulates with T1 body, tubercle articulates with T1 transverse process; anteriorly with manubrium via synchondrosis."
+            },
+            {
+                question: "The groove for subclavian artery on first rib is located:",
+                options: [
+                    "Anterior to scalene tubercle",
+                    "Medial to tubercle",
+                    "Posterior to scalene tubercle",
+                    "Lateral to costal cartilage"
+                ],
+                correct: 2,
+                explanation: "Subclavian artery groove posterior to scalene tubercle; subclavian vein groove anterior; important for vascular relationships."
+            },
+            {
+                question: "Which nerve lies directly on the anterior surface of scalenus anterior?",
+                options: [
+                    "Phrenic nerve",
+                    "Vagus nerve",
+                    "Recurrent laryngeal nerve",
+                    "Long thoracic nerve"
+                ],
+                correct: 0,
+                explanation: "Phrenic nerve (C3-C5) descends on anterior surface of scalenus anterior; it is often injured during neck surgery."
+            },
+            {
+                question: "The azygos vein enters thorax through:",
+                options: [
+                    "Superior thoracic aperture",
+                    "Inferior thoracic aperture (aortic hiatus)",
+                    "Esophageal hiatus",
+                    "Caval opening"
+                ],
+                correct: 1,
+                explanation: "Azygos vein passes through aortic hiatus (T12) with aorta and thoracic duct; drains into SVC."
+            },
+            {
+                question: "The diaphragm is innervated by:",
+                options: [
+                    "Intercostal nerves",
+                    "Phrenic nerves (C3-C5)",
+                    "Vagus nerves",
+                    "Sympathetic chain"
+                ],
+                correct: 1,
+                explanation: "Phrenic nerve (motor and sensory to central diaphragm) from C3-C5; cervical spine injury may cause diaphragmatic paralysis."
+            },
+            {
+                question: "The intercostal spaces are numbered according to:",
+                options: [
+                    "The rib above the space",
+                    "The rib below the space",
+                    "Both above and below",
+                    "Spinal nerve level"
+                ],
+                correct: 0,
+                explanation: "Intercostal space takes number of rib above it (e.g., 4th intercostal space is between ribs 4 and 5)."
+            },
+            {
+                question: "The external intercostal muscle fibers run:",
+                options: [
+                    "Inferomedially (hands in pockets)",
+                    "Superomedially (hands on opposite shoulder)",
+                    "Horizontal direction",
+                    "Vertical direction"
+                ],
+                correct: 0,
+                explanation: "External intercostals: fibers run obliquely downward and forward (like hands in pockets); elevate ribs in inspiration."
+            },
+            {
+                question: "The internal intercostal muscle fibers run:",
+                options: [
+                    "Inferolaterally (hands on hips)",
+                    "Superolaterally (hands on head)",
+                    "Perpendicular to external",
+                    "Parallel to external"
+                ],
+                correct: 0,
+                explanation: "Internal intercostals: fibers run downward and backward, perpendicular to external; depress ribs in forced expiration."
+            },
+            {
+                question: "The innermost intercostal muscle is separated from internal intercostal by:",
+                options: [
+                    "Endothoracic fascia",
+                    "Intercostal vessels and nerves",
+                    "Parietal pleura",
+                    "Transversus thoracis"
+                ],
+                correct: 1,
+                explanation: "Intercostal VAN lies between internal and innermost intercostal muscles; innermost is the deepest of the three layers."
+            },
+            {
+                question: "Which structure is NOT found in the posterior mediastinum?",
+                options: [
+                    "Thoracic aorta",
+                    "Thoracic duct",
+                    "Heart",
+                    "Azygos vein"
+                ],
+                correct: 2,
+                explanation: "Heart is in middle mediastinum; posterior mediastinum contains descending aorta, esophagus, thoracic duct, azygos/hemiazygos veins."
+            },
+            {
+                question: "The cupula (lung apex) extends above:",
+                options: [
+                    "First rib",
+                    "Clavicle",
+                    "T1 vertebra",
+                    "Manubrium"
+                ],
+                correct: 0,
+                explanation: "Lung apex extends about 2-3 cm above first rib into root of neck, protected by suprapleural membrane (Sibson's fascia)."
+            },
+            {
+                question: "A cervical rib is an anomaly of:",
+                options: [
+                    "C7 vertebra",
+                    "T1 vertebra",
+                    "C6 vertebra",
+                    "First rib"
+                ],
+                correct: 0,
+                explanation: "Cervical rib (0.5% population) arises from C7; may cause thoracic outlet syndrome, compressing subclavian artery and lower trunk of brachial plexus."
+            },
+            {
+                question: "The costal cartilage of first rib articulates with:",
+                options: [
+                    "Manubrium at sternoclavicular joint",
+                    "Manubrium at primary cartilaginous joint (synchondrosis)",
+                    "Second rib cartilage",
+                    "Clavicle"
+                ],
+                correct: 1,
+                explanation: "First rib cartilage articulates with manubrium via synchondrosis (primary cartilaginous joint), no synovial cavity; typically no movement."
+            },
+            {
+                question: "The transverse thoracic muscle (transversus thoracis) lies:",
+                options: [
+                    "On internal surface of anterior chest wall",
+                    "On posterior chest wall",
+                    "Between ribs laterally",
+                    "On diaphragm"
+                ],
+                correct: 0,
+                explanation: "Transversus thoracis originates from sternum/xiphoid, inserts into ribs 2-6; depresses ribs, part of innermost intercostal layer."
+            },
+            {
+                question: "During expiration, intrapleural pressure becomes:",
+                options: [
+                    "More negative (active)",
+                    "Less negative (passive)",
+                    "Positive (active)",
+                    "Equal to alveolar pressure"
+                ],
+                correct: 1,
+                explanation: "Expiration: passive (elastic recoil) or active (abdominal muscles); intrapleural pressure becomes less negative (about -3 cmH2O)."
+            },
+            {
+                question: "The arteries that supply the chest wall include all EXCEPT:",
+                options: [
+                    "Internal thoracic artery",
+                    "Musculophrenic artery",
+                    "Superior phrenic artery",
+                    "Femoral artery"
+                ],
+                correct: 3,
+                explanation: "Femoral artery supplies lower limb; chest wall supplied by internal thoracic, intercostal, superior phrenic, musculophrenic arteries."
+            },
+            {
+                question: "The lymphatic drainage of intercostal spaces goes to:",
+                options: [
+                    "Axillary nodes (anterior)",
+                    "Para-aortic nodes (posterior)",
+                    "Both axillary and posterior intercostal nodes",
+                    "Internal jugular nodes"
+                ],
+                correct: 2,
+                explanation: "Anterior intercostal lymphatics to parasternal nodes; posterior to intercostal nodes which drain into thoracic duct or right lymphatic duct."
+            },
+            {
+                question: "The subcostal artery runs:",
+                options: [
+                    "Below 12th rib",
+                    "Above 12th rib",
+                    "Parallel to intercostal arteries",
+                    "With subcostal nerve"
+                ],
+                correct: 0,
+                explanation: "Subcostal artery runs below 12th rib, supplying abdominal wall; analogous to posterior intercostal arteries but below thoracic cage."
+            },
+            {
+                question: "The internal thoracic artery terminates by dividing into:",
+                options: [
+                    "Musculophrenic and superior epigastric",
+                    "Superior epigastric and inferior epigastric",
+                    "Mediastinal and pericardiacophrenic",
+                    "Anterior intercostal and perforating"
+                ],
+                correct: 0,
+                explanation: "Internal thoracic artery ends at 6th intercostal space, dividing into musculophrenic (lateral) and superior epigastric (medial) arteries."
+            },
+            {
+                question: "The left highest intercostal vein drains into:",
+                options: [
+                    "Azygos vein",
+                    "Hemiazygos vein",
+                    "Left brachiocephalic vein",
+                    "Superior vena cava"
+                ],
+                correct: 2,
+                explanation: "Left superior intercostal vein drains into left brachiocephalic vein; may be joined by accessory hemiazygos."
+            },
+            {
+                question: "The sternal angle (Angle of Louis) lies at level of:",
+                options: [
+                    "T2-T3 intervertebral disc",
+                    "Second rib articulation",
+                    "Division of trachea (carina)",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Sternal angle landmarks: T4/5 disc, second rib, aortic arch start/end, tracheal bifurcation, and SVC enters pericardium."
+            },
+            {
+                question: "The pericardium is attached to diaphragm by:",
+                options: [
+                    "Central tendon fusion",
+                    "Pericardiacophrenic ligament",
+                    "Fibrous pericardium only",
+                    "Phrenic nerves"
+                ],
+                correct: 1,
+                explanation: "Pericardium attached to diaphragm via pericardiacophrenic ligament; phrenic nerve and pericardiacophrenic vessels run along sides."
+            }
+        ];
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Initialize the quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionsSection = document.getElementById('questions-section');
+            const answerSection = document.getElementById('answer-section');
+            const answerBank = document.getElementById('answer-bank');
+            const submitBtn = document.getElementById('submit-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resultsSection = document.getElementById('results-section');
+            const scoreValue = document.getElementById('score-value');
+            const attemptedValue = document.getElementById('attempted-value');
+            const passedValue = document.getElementById('passed-value');
+            const failedValue = document.getElementById('failed-value');
+            const detailedAnswers = document.getElementById('detailed-answers');
+            const shareTwitterBtn = document.getElementById('share-twitter');
+            const shareFacebookBtn = document.getElementById('share-facebook');
+            const shareWhatsappBtn = document.getElementById('share-whatsapp');
+            const shareCopyBtn = document.getElementById('share-copy');
+            const progressBar = document.getElementById('progress-bar');
+            
+            let userAnswers = Array(quizData.length).fill(null);
+            
+            // Create question elements with shuffled answer options
+            quizData.forEach((questionData, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                // Shuffle the options but remember correct answer position
+                const optionsWithIndices = questionData.options.map((option, i) => ({ option, originalIndex: i }));
+                const shuffledOptions = shuffleArray([...optionsWithIndices]);
+                const correctAnswerNewIndex = shuffledOptions.findIndex(item => item.originalIndex === questionData.correct);
+                
+                // Store the new correct index in the question data
+                questionData.shuffledCorrect = correctAnswerNewIndex;
+                
+                // Add category-specific notes
+                let categoryNote = '';
+                if (index < 10) {
+                    categoryNote = `<div class="aperture-note">Thoracic Apertures: This question covers superior/inferior thoracic boundaries and structures passing through.</div>`;
+                } else if (index < 15) {
+                    categoryNote = `<div class="rib-note">First Rib Anatomy: This question covers features of first rib, tubercles, and ligamentous attachments.</div>`;
+                } else if (index < 23) {
+                    categoryNote = `<div class="pressure-note">Thoracic Pressure & Mechanics: This question covers intrapleural pressure, pneumothorax, and respiratory physiology.</div>`;
+                } else {
+                    categoryNote = `<div class="intercostal-note">Intercostal Spaces & Contents: This question covers intercostal muscles, vessels, nerves, and clinical correlations.</div>`;
+                }
+                
+                questionElement.innerHTML = `
+                    <div class="question-number">${index + 1}</div>
+                    <div class="question-text">${questionData.question}</div>
+                    ${categoryNote}
+                    <div class="options">
+                        ${shuffledOptions.map((item, optionIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optionIndex}" data-original="${item.originalIndex}" data-letter="${String.fromCharCode(65 + optionIndex)}">
+                                <div class="option-content">${item.option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                questionsSection.appendChild(questionElement);
+                
+                // Create answer element for answer bank
+                const answerElement = document.createElement('div');
+                answerElement.className = 'answer-item';
+                answerElement.innerHTML = `
+                    <strong>${index + 1}. ${questionData.question}</strong><br>
+                    <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span>
+                `;
+                answerBank.appendChild(answerElement);
+            });
+            
+            // Update progress bar
+            function updateProgress() {
+                const answered = userAnswers.filter(answer => answer !== null).length;
+                const progress = (answered / quizData.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.getAttribute('data-question'));
+                    const optionIndex = parseInt(this.getAttribute('data-option'));
+                    
+                    // Remove selected class from all options in this question
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+                    questionOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store user's answer
+                    userAnswers[questionIndex] = optionIndex;
+                    
+                    // Update progress
+                    updateProgress();
+                });
+            });
+            
+            // Submit button event listener
+            submitBtn.addEventListener('click', function() {
+                let score = 0;
+                let attempted = 0;
+                let passed = 0;
+                let failed = 0;
+                
+                // Clear previous detailed answers
+                detailedAnswers.innerHTML = '';
+                
+                // Evaluate answers
+                quizData.forEach((questionData, index) => {
+                    const userAnswer = userAnswers[index];
+                    const correctAnswer = questionData.shuffledCorrect;
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${index}"]`);
+                    
+                    if (userAnswer !== null) {
+                        attempted++;
+                        
+                        // Mark correct/incorrect answers
+                        questionOptions.forEach((option, optionIndex) => {
+                            if (optionIndex === correctAnswer) {
+                                option.classList.add('correct');
+                            } else if (optionIndex === userAnswer && userAnswer !== correctAnswer) {
+                                option.classList.add('incorrect');
+                            }
+                        });
+                        
+                        if (userAnswer === correctAnswer) {
+                            score++;
+                            passed++;
+                        } else {
+                            failed++;
+                        }
+                        
+                        // Get the original letter for the user's answer
+                        const userOptionElement = document.querySelector(`.option[data-question="${index}"][data-option="${userAnswer}"]`);
+                        const userOriginalIndex = userOptionElement ? parseInt(userOptionElement.getAttribute('data-original')) : null;
+                        const userAnswerLetter = userOriginalIndex !== null ? String.fromCharCode(65 + userOriginalIndex) : '?';
+                        const userAnswerText = userOptionElement ? userOptionElement.querySelector('.option-content').textContent : 'Not selected';
+                        
+                        // Create detailed answer element
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        const userAnswerClass = userAnswer === correctAnswer ? 'answer-correct' : 'answer-incorrect';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="${userAnswerClass}">Your answer: ${userAnswerLetter}. ${userAnswerText}</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="clinical-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    } else {
+                        // Create detailed answer for unattempted question
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="answer-incorrect">Your answer: Not attempted</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="clinical-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    }
+                });
+                
+                // Update score and stats
+                scoreValue.textContent = `${score}/${quizData.length}`;
+                attemptedValue.textContent = attempted;
+                passedValue.textContent = passed;
+                failedValue.textContent = failed;
+                
+                // Show results section and answer section
+                resultsSection.style.display = 'block';
+                answerSection.classList.add('visible');
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Reset button event listener
+            resetBtn.addEventListener('click', function() {
+                userAnswers = Array(quizData.length).fill(null);
+                
+                // Clear all selections
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Hide results section and answer section
+                resultsSection.style.display = 'none';
+                answerSection.classList.remove('visible');
+                
+                // Reset progress bar
+                progressBar.style.width = '0%';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // Share buttons functionality
+            shareTwitterBtn.addEventListener('click', function() {
+                const score = document.getElementById('score-value').textContent;
+                const text = `I scored ${score} on the Introduction to Thorax 2 Quiz! Test your knowledge of thoracic apertures, intercostal spaces, first rib anatomy, and thoracic pressure.`;
+                const url = window.location.href;
+                window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+            });
+            
+            shareFacebookBtn.addEventListener('click', function() {
+                const url = window.location.href;
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+            });
+            
+            shareWhatsappBtn.addEventListener('click', function() {
+                const score = document.getElementById('score-value').textContent;
+                const text = `I scored ${score} on the Introduction to Thorax 2 Quiz! Test your knowledge of thoracic apertures, intercostal spaces, first rib anatomy, and thoracic pressure: ${window.location.href}`;
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+            });
+            
+            shareCopyBtn.addEventListener('click', function() {
+                const score = document.getElementById('score-value').textContent;
+                const attempted = document.getElementById('attempted-value').textContent;
+                const passed = document.getElementById('passed-value').textContent;
+                const text = `Introduction to Thorax 2 Quiz Results:
+Score: ${score}
+Questions Attempted: ${attempted}
+Questions Passed: ${passed}
+Test your knowledge of thoracic openings, intercostal spaces, first rib anatomy, and pressure physiology: ${window.location.href}`;
+                
+                navigator.clipboard.writeText(text).then(function() {
+                    alert('Results copied to clipboard!');
+                }, function() {
+                    alert('Failed to copy results. Please try again.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
